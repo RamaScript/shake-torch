@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Shake Flash</title>
+<meta name="description" content="Shake Flash privacy policy: no accounts, no database, no personal data collection. Only anonymous crash reports via Firebase Crashlytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
+      Shake Flash
+    </a>
+    <div class="nav-links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <a href="index.html#download" class="btn btn-primary btn-sm">Get the app</a>
+  </div>
+</nav>
+
+<header class="legal-hero">
+  <div class="wrap">
+    <span class="eyebrow">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="legal-updated">Last updated: 15 July 2026 · Applies to the Shake Flash Android app</p>
+  </div>
+</header>
+
+<section class="legal-body">
+  <div class="wrap legal-layout">
+    <aside class="legal-toc">
+      <a href="#short-version">The short version</a>
+      <a href="#what-we-collect">What we collect</a>
+      <a href="#what-we-dont">What we don't collect</a>
+      <a href="#permissions">Permissions we ask for</a>
+      <a href="#crashlytics">Firebase Crashlytics</a>
+      <a href="#storage">Where your settings live</a>
+      <a href="#third-parties">Third parties</a>
+      <a href="#children">Children's privacy</a>
+      <a href="#changes">Changes to this policy</a>
+      <a href="#contact">Contact us</a>
+    </aside>
+
+    <article class="legal-content">
+      <h2 id="short-version">The short version</h2>
+      <p>Shake Flash does not have a backend server or database of any kind. We don't know your name, your email, your location, or what you use your flashlight for. The only thing that ever leaves your device is an anonymous crash report, and only if the app actually crashes.</p>
+
+      <div class="callout"><strong>In one line:</strong> if you never send us a crash, we never receive a single byte of data from your phone.</div>
+
+      <h2 id="what-we-collect">What we collect</h2>
+      <p>We collect exactly one category of information, and only when something goes wrong:</p>
+      <ul>
+        <li><strong>Anonymous crash and error reports</strong> — generated automatically by Firebase Crashlytics if the app crashes or hits an unhandled error. These reports include the device model, Android version, and the technical stack trace of the crash, so we can fix the bug. They do not include your name, email, contacts, or any personally identifying information you haven't already made available through your device settings.</li>
+      </ul>
+
+      <h2 id="what-we-dont">What we don't collect</h2>
+      <p>To be explicit about it, Shake Flash never collects, stores, or transmits:</p>
+      <ul>
+        <li>Your name, email address, or phone number</li>
+        <li>Your location, GPS coordinates, or movement history</li>
+        <li>Photos, videos, or anything captured through the camera — the camera permission is used solely to control the torch hardware</li>
+        <li>Your contacts, messages, or call logs</li>
+        <li>Shake patterns, usage frequency, or behavioral analytics tied to you as an individual</li>
+        <li>Any account information — because there is no account or sign-up in Shake Flash</li>
+      </ul>
+
+      <h2 id="permissions">Permissions we ask for</h2>
+      <p>Each permission exists to make one specific feature work, and nothing more:</p>
+      <ul>
+        <li><strong>Camera</strong> — required by Android to access the rear flash hardware (Camera2 API's torch mode). We never open the camera lens itself, capture images, or record video.</li>
+        <li><strong>Notifications (Android 13+)</strong> — required to show the persistent "Listening for shake..." notification that Android mandates for foreground services.</li>
+        <li><strong>Foreground Service</strong> — keeps shake detection running while your screen is off, without which the app couldn't work in the dark or from your pocket.</li>
+        <li><strong>Ignore Battery Optimization</strong> — optional, but recommended so your device's battery saver doesn't pause shake detection in the background.</li>
+      </ul>
+
+      <h2 id="crashlytics">Firebase Crashlytics</h2>
+      <p>We use Firebase Crashlytics, a service provided by Google, solely to catch crashes and stability issues. Crashlytics reports are anonymous and aggregated — we use them to see "this line of code fails on this Android version" rather than to identify any individual user. Google's handling of this data is governed by the <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+      <h2 id="storage">Where your settings live</h2>
+      <p>Your sensitivity level, cooldown, auto-off timer, and every other preference are saved locally on your device using Android's DataStore Preferences — the same mechanism apps use to remember settings without needing a server. This data never leaves your phone, is never backed up to us, and is deleted automatically if you uninstall the app.</p>
+
+      <h2 id="third-parties">Third parties</h2>
+      <p>Outside of Firebase Crashlytics (crash reporting) and Firebase Analytics (aggregate, anonymized usage counts like "how many people opened the app today" — never tied to you individually), Shake Flash does not share data with any third party, advertiser, or data broker, because there is no personal data to share.</p>
+
+      <h2 id="children">Children's privacy</h2>
+      <p>Shake Flash is a general-audience utility app that does not knowingly collect personal information from anyone, including children under 13. Since the app collects no personal data by design, this applies equally regardless of the user's age.</p>
+
+      <h2 id="changes">Changes to this policy</h2>
+      <p>If this policy changes — for example, if we ever introduce a feature that requires new data handling — we'll update the "last updated" date at the top of this page and, for material changes, note it clearly within the app itself.</p>
+
+      <h2 id="contact">Contact us</h2>
+      <p>Questions about this policy or how Shake Flash handles data can be sent to <a class="inline-link" href="mailto:support@shakeflash.app">support@shakeflash.app</a>.</p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
+          Shake Flash
+        </a>
+        <p>The fastest way to a flashlight on Android. Shake it, it's lit. No database, no accounts, no nonsense.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="mailto:support@shakeflash.app">support@shakeflash.app</a></li>
+          <li><a href="index.html#faq">Troubleshooting</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Shake Flash. All rights reserved.</span>
+      <span>Made for Android · Kotlin + Jetpack Compose</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
