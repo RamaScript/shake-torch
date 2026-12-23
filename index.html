@@ -3,29 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shake Flash — Turn your flashlight on with a shake</title>
-<meta name="description" content="Shake Flash turns your phone's torch on and off with a shake — even with the screen off. No accounts, no data collection, just a fast, reliable flashlight gesture for Android.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<title>Shake Torch — Shake Flashlight App for Android (Free)</title>
+<meta name="description" content="Shake Torch is a free, ad-free shake flashlight app for Android. Shake your phone to turn the torch on or off — even with the screen off. 5-level sensitivity, pocket detection, no account required.">
+<meta name="keywords" content="shake torch, shake flashlight, shake to turn on flashlight, android torch app, chop flashlight android, pocket detection flashlight, free flashlight app no ads">
+<meta name="author" content="RamaScript">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://ramascript.com/shake-torch/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shake Torch">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://ramascript.com/shake-torch/">
+<meta property="og:title" content="Shake Torch — Shake Flashlight App for Android">
+<meta property="og:description" content="Turn your Android flashlight on or off with a shake — even with the screen off. Free, no ads, no account, with 3D direction-checked shake filtering and pocket detection.">
+<meta property="og:image" content="https://ramascript.com/shake-torch/og-icon.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shake Torch — Shake Flashlight App for Android">
+<meta name="twitter:description" content="Free, ad-free Android shake flashlight app with 5-level sensitivity, adjustable cooldown, vibration/sound feedback, and pocket detection.">
+<meta name="twitter:image" content="https://ramascript.com/shake-torch/og-icon.png">
+
+<link rel="icon" type="image/png" href="og-icon.png">
+<link rel="apple-touch-icon" href="og-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Shake Torch: Shake Flashlight",
+      "alternateName": "Shake Torch",
+      "operatingSystem": "Android 8.0+",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "Free, ad-free Android flashlight utility that toggles your rear torch on and off with an intentional wrist shake — even when the screen is off.",
+      "url": "https://ramascript.com/shake-torch/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.ramascript.shaketorch",
+      "image": "https://ramascript.com/shake-torch/og-icon.png",
+      "author": {
+        "@type": "Organization",
+        "name": "RamaScript",
+        "email": "ramascript.main@gmail.com",
+        "url": "https://ramascript.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "featureList": [
+        "Shake to toggle flashlight on and off, including screen off",
+        "5-level shake sensitivity (Level 1 hard shake default to Level 5 gentle shake)",
+        "3D direction-reversal shake filtering to reduce accidental table-drop triggers",
+        "Adjustable cooldown from 200ms to 1.5s",
+        "Optional proximity-sensor pocket detection",
+        "Optional vibration and click sound feedback",
+        "OEM battery optimization setup shortcuts"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Shake Torch need a persistent notification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android requires a foreground service to keep listening for shakes while the screen is off, and every foreground service must show a silent, ongoing notification. Tapping it opens Shake Torch directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why isn't it detecting my shake?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check two things: first, Shake Torch defaults to Level 1 (Hard shake only) to prevent accidental triggers — raise sensitivity to Level 3–5 if you prefer a lighter shake. Second, aggressive OEM battery managers (Vivo, Xiaomi, Oppo, OnePlus, Realme, Honor) can pause background services unless exempted in device battery settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shake Torch turn on when I put my phone down on a table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The detector requires 4 acceleration peaks with at least 2 true 3D direction reversals within 800ms, so putting your phone down flat, tapping it, or bumping a desk won't trigger the torch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Shake Torch free and does it show ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shake Torch is completely free with no ads, no subscriptions, and no in-app purchases. All features are unlocked out of the box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shake Torch work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shake detection and flashlight control run 100% locally on your device. Internet access is only used by Firebase Crashlytics and aggregate Firebase Analytics (with Advertising ID disabled) and the in-app About page."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="Main navigation">
   <div class="wrap">
     <a href="#top" class="brand">
       <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg>
       </span>
-      Shake Flash
+      Shake Torch
     </a>
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
       <a href="#screens">Screens</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#pricing">Free</a>
       <a href="#faq">FAQ</a>
     </div>
     <a href="#download" class="btn btn-primary btn-sm">Get the app</a>
@@ -38,25 +142,25 @@
   <header class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Android · Free to start</span>
+        <span class="eyebrow">Android · 100% Free · No Ads</span>
         <h1>Shake it.<br><em>Lit.</em></h1>
-        <p class="hero-sub">One flick of the wrist turns your torch on — with the screen off, phone in hand, no unlocking, no app-hunting. Shake Flash listens for a real shake, not a bump, and reacts in a fraction of a second.</p>
+        <p class="hero-sub">One intentional wrist shake toggles your flashlight on or off — even with the screen off, no unlocking, no app-hunting. Shake Torch uses 3D direction-filtered motion detection so placing your phone on a table stays dark.</p>
         <div class="hero-cta">
-          <a href="#download" class="btn btn-primary">Download for Android</a>
+          <a href="#download" class="btn btn-primary">Get on Google Play</a>
           <a href="#how" class="btn btn-ghost">See how detection works</a>
         </div>
-        <p class="hero-note">No sign-up · No data collection · Works with screen off</p>
+        <p class="hero-note">No account · No ads · No subscriptions · Works offline</p>
 
         <div class="hero-stats">
-          <div class="hero-stat"><b>&lt;700ms</b><span>Shake to light</span></div>
-          <div class="hero-stat"><b>3 peaks</b><span>Required to trigger</span></div>
-          <div class="hero-stat"><b>0</b><span>User data stored</span></div>
+          <div class="hero-stat"><b>800ms</b><span>Shake window</span></div>
+          <div class="hero-stat"><b>4 peaks</b><span>With 3D reversals</span></div>
+          <div class="hero-stat"><b>₹0</b><span>Free, no ads</span></div>
         </div>
       </div>
 
       <div class="stage">
         <div class="stage-glow" aria-hidden="true"></div>
-        <div class="stat-chip chip-threshold"><span class="dot"></span>threshold: 6/10</div>
+        <div class="stat-chip chip-threshold"><span class="dot"></span>sensitivity: 1/5</div>
         <div class="stat-chip chip-cooldown">cooldown: 800ms</div>
         <div class="phone" aria-hidden="true">
           <div class="beam"></div>
@@ -78,17 +182,17 @@
   <div class="marquee-strip" aria-hidden="true">
     <div class="marquee-track">
       <span>Screen-off detection</span>
-      <span>Gravity-filtered accelerometer</span>
+      <span>3D direction-filtered accelerometer</span>
       <span>Pocket detection</span>
-      <span>Adjustable sensitivity</span>
-      <span>Material 3 design</span>
-      <span>No ads on first launch</span>
+      <span>5-level sensitivity</span>
+      <span>Material 3 dark UI</span>
+      <span>100% free · No ads</span>
       <span>Screen-off detection</span>
-      <span>Gravity-filtered accelerometer</span>
+      <span>3D direction-filtered accelerometer</span>
       <span>Pocket detection</span>
-      <span>Adjustable sensitivity</span>
-      <span>Material 3 design</span>
-      <span>No ads on first launch</span>
+      <span>5-level sensitivity</span>
+      <span>Material 3 dark UI</span>
+      <span>100% free · No ads</span>
     </div>
   </div>
 
@@ -98,39 +202,39 @@
       <div class="section-head reveal">
         <span class="eyebrow">Under the hood</span>
         <h2>Six steps between your wrist and the light</h2>
-        <p>Most "shake to flash" apps trigger on any bump — a step, a pocket jostle, a phone dropped on the sofa. Shake Flash runs the raw accelerometer signal through a proper filtering pipeline before it ever touches the torch.</p>
+        <p>Most "shake to flash" apps fire when you put your phone down on a desk. Shake Torch filters raw accelerometer data through a gravity-isolated, 3D direction-checking pipeline before toggling your LED flash.</p>
       </div>
 
       <div class="pipeline reveal">
         <div class="pipe-step">
           <div class="pipe-num">01</div>
-          <h4>Raw acceleration</h4>
-          <p>Read continuously from the accelerometer while the service is active.</p>
+          <h4>Motion sampling</h4>
+          <p>Reads the accelerometer continuously at responsive game-rate intervals while the service is active.</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">02</div>
           <h4>Remove gravity</h4>
-          <p>A gravity filter isolates linear motion from the constant 9.8 m/s² pull.</p>
+          <p>A time-adaptive low-pass filter seeded on the first sample separates real movement from 9.8 m/s² gravity.</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">03</div>
-          <h4>Magnitude</h4>
-          <p>Combine the three axes into a single force value per moment.</p>
+          <h4>3D force magnitude</h4>
+          <p>Combines X, Y, and Z linear acceleration into a single motion value with hysteresis to ignore noise.</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">04</div>
           <h4>Threshold check</h4>
-          <p>Compare against your sensitivity setting — 1 (gentle) to 10 (firm).</p>
+          <p>Compares against your level — 1 (Hard shake only, default) to 5 (Gentle shake) — plus a slow ambient baseline.</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">05</div>
-          <h4>Peak pattern</h4>
-          <p>Requires 3 peaks inside a 700ms window — a real shake, not a knock.</p>
+          <h4>4 peaks &amp; reversals</h4>
+          <p>Requires 4 peaks and at least 2 opposite-direction 3D reversals inside 800ms — rejecting flat table drops.</p>
         </div>
         <div class="pipe-step">
           <div class="pipe-num">06</div>
           <h4>Toggle + cooldown</h4>
-          <p>Torch flips instantly, then ignores new shakes for your cooldown window.</p>
+          <p>Flips the torch via Camera2 torch mode, plays optional sound/vibration, then waits for your cooldown window.</p>
         </div>
       </div>
     </div>
@@ -141,40 +245,40 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">What you get</span>
-        <h2>Built like it should have shipped with your phone</h2>
-        <p>Every setting exists because a real flashlight moment needed it — not because it looked good on a features list.</p>
+        <h2>Built for one job, done cleanly</h2>
+        <p>No bloated tools, no strobe gimmicks, no paywall — just reliable shake-to-flashlight controls.</p>
       </div>
 
       <div class="feature-grid">
         <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
           <h3>Works screen-off</h3>
-          <p>Torch keys off the accelerometer, not the display. Shake it in your pocket, in the dark, mid-stride.</p>
+          <p>Toggle the rear flashlight with a shake even when your phone is locked or the screen is off.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-          <h3>Auto turn-off timer</h3>
-          <p>Set the torch to switch off after 5 seconds to a minute, or leave it running until you shake again.</p>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h4l3 8 4-16 3 8h2"/></svg></div>
+          <h3>5-level sensitivity</h3>
+          <p>Starts on Level 1 (Hard shake only) to avoid false triggers, adjustable up to Level 5 (Gentle shake).</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Adjustable cooldown</h3>
+          <p>Pick a minimum delay between shakes (200ms, 500ms, 800ms, 1s, or 1.5s) so one gesture never double-toggles.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="8" width="16" height="10" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
           <h3>Pocket detection</h3>
-          <p>The proximity sensor knows when the phone's covered, so a shake in your jeans stays dark.</p>
+          <p>Optional proximity-sensor toggle turns the torch off and blocks shakes whenever your phone is covered or pocketed.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l3 8 4-16 3 8h2"/></svg></div>
-          <h3>Adjustable sensitivity</h3>
-          <p>Ten steps between a light flick and a firm shake, plus a cooldown so one shake can't double-fire.</p>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></div>
+          <h3>Vibration &amp; sound feedback</h3>
+          <p>Independent toggles for a crisp click sound and haptic pulse whenever a shake toggles the flashlight.</p>
         </div>
         <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12a10 10 0 1 1-4-8"/><path d="M22 4 12 14l-3-3"/></svg></div>
-          <h3>Ignores calls & charging</h3>
-          <p>Shake detection pauses mid-call automatically, with an option to ignore it while charging too.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-          <h3>OEM battery guides</h3>
-          <p>Step-by-step battery-optimization instructions for Samsung, Xiaomi, Vivo, Oppo, Realme, OnePlus and more.</p>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>OEM battery shortcuts</h3>
+          <p>Quick links to background/autostart settings on Vivo, Xiaomi, Oppo, OnePlus, Realme, and Honor devices.</p>
         </div>
       </div>
     </div>
@@ -185,8 +289,8 @@
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Inside the app</span>
-        <h2>Dark by default, quiet by design</h2>
-        <p>Material 3, built dark-first, with one large control that does the one thing you opened the app for.</p>
+        <h2>Dark by default, simple by design</h2>
+        <p>Material 3 dark interface with one big toggle, live status readout, and clear settings.</p>
       </div>
 
       <div class="screens">
@@ -195,44 +299,45 @@
             <div class="mini-screen">
               <h5>Home</h5>
               <div class="toggle-visual"><span>⚡</span></div>
-              <div class="mini-row"><span>Shake Service</span><div class="mini-track on"></div></div>
-              <div class="mini-row"><span>Vibrate on detect</span><div class="mini-track on"></div></div>
+              <div class="mini-row"><span>Service Active</span><div class="mini-track on"></div></div>
+              <div class="mini-row"><span>Vibration</span><div class="mini-track on"></div></div>
             </div>
           </div>
-          <p>Home — one switch, one status card, nothing to hunt for.</p>
+          <p>Home — one tap to start/stop, plus live Flashlight, Service, and Sensitivity status.</p>
         </div>
         <div class="screen-card reveal">
           <div class="mini-phone">
             <div class="mini-screen">
-              <h5>Sensitivity</h5>
-              <div style="margin-top:40px;">
-                <div class="mini-row" style="border:none;"><span>Sensitivity</span><span style="color:#ffd166;">6/10</span></div>
+              <h5>Settings</h5>
+              <div style="margin-top:34px;">
+                <div class="mini-row" style="border:none;"><span>Sensitivity</span><span style="color:#ffd166;">Lv 1/5</span></div>
                 <div class="mini-slider"></div>
               </div>
               <div style="margin-top:auto;">
                 <div class="mini-row"><span>Cooldown</span><span>800ms</span></div>
-                <div class="mini-row"><span>Auto off</span><span>30 sec</span></div>
+                <div class="mini-row"><span>Pocket detection</span><div class="mini-track on"></div></div>
               </div>
             </div>
           </div>
-          <p>Settings — tune sensitivity and cooldown to your grip and pace.</p>
+          <p>Settings — tune sensitivity (1–5), cooldown, sound, vibration, and pocket detection.</p>
         </div>
         <div class="screen-card reveal">
           <div class="mini-phone">
             <div class="mini-screen">
               <h5>Onboarding</h5>
               <div style="margin:auto 0; text-align:center;">
-                <div style="font-size:34px;">👋</div>
-                <p style="font-family:'Inter',sans-serif; font-size:12px; color:#c9c7bd; margin-top:14px; line-height:1.5;">Shake your phone to control the flashlight — even with the screen off.</p>
+                <div style="font-size:34px;">⚡</div>
+                <p style="font-family:'Inter',sans-serif; font-size:12px; color:#c9c7bd; margin-top:14px; line-height:1.5;">Toggle your flashlight on and off with a simple shake of your phone.</p>
               </div>
               <div class="mini-row" style="border:none; justify-content:center; gap:6px;">
                 <div style="width:16px;height:4px;border-radius:4px;background:#ffb300;"></div>
-                <div style="width:16px;height:4px;border-radius:4px;background:#2c2b28;"></div>
-                <div style="width:16px;height:4px;border-radius:4px;background:#2c2b28;"></div>
+                <div style="width:8px;height:4px;border-radius:4px;background:#2c2b28;"></div>
+                <div style="width:8px;height:4px;border-radius:4px;background:#2c2b28;"></div>
+                <div style="width:8px;height:4px;border-radius:4px;background:#2c2b28;"></div>
               </div>
             </div>
           </div>
-          <p>Onboarding — three short screens, then you're shaking.</p>
+          <p>Onboarding — four quick screens plus one-time notification and battery setup.</p>
         </div>
       </div>
     </div>
@@ -242,43 +347,32 @@
   <section id="story">
     <div class="wrap">
       <div class="origin reveal">
-        <p>"A friend with a Motorola wouldn't stop <em>chopping</em> his flashlight on at every dinner. So we built the gesture for the other 95% of Android — no Moto required."</p>
-        <cite>— why Shake Flash exists</cite>
+        <p>"A friend with a Motorola wouldn't stop <em>chopping</em> his flashlight on at every dinner. So we built the gesture for the rest of Android — no Moto required."</p>
+        <cite>— why Shake Torch exists</cite>
       </div>
     </div>
   </section>
 
-  <!-- PRICING -->
+  <!-- FREE -->
   <section id="pricing">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Pricing</span>
-        <h2>Free does the job. Premium makes it yours.</h2>
-        <p>No subscriptions, no surprise renewals. Premium is a single lifetime purchase.</p>
+        <h2>100% free. Everything included.</h2>
+        <p>No subscriptions, no paywall, no ads — every feature in Shake Torch is completely free right now.</p>
       </div>
 
-      <div class="pricing-grid">
-        <div class="price-card reveal">
-          <h3>Free</h3>
-          <div class="price-amount">₹0<span> forever</span></div>
-          <ul class="price-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Shake-to-toggle flashlight, screen on or off</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Sensitivity, cooldown & auto-off controls</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Pocket detection & OEM battery guides</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>No ads on first launch</li>
-            <li class="muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>Custom shake actions & themes</li>
-          </ul>
-        </div>
+      <div class="pricing-grid pricing-single">
         <div class="price-card featured reveal">
-          <div class="price-tag">Lifetime</div>
-          <h3>Premium</h3>
-          <div class="price-amount">₹99<span> one-time</span></div>
+          <div class="price-tag">Free</div>
+          <h3>Shake Torch</h3>
+          <div class="price-amount">₹0<span> · no ads, no sign-up</span></div>
           <ul class="price-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Everything in Free, forever</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Custom shake actions & multiple gestures</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Full notification customization</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>Extra themes & Quick Settings tile</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>One payment — no renewals, ever</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Shake-to-toggle flashlight, screen on or off</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>5-level sensitivity with 3D direction-reversal filtering</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Adjustable shake cooldown (200ms – 1.5s)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Optional pocket detection, sound &amp; vibration toggles</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads, no account, no in-app purchases</li>
           </ul>
         </div>
       </div>
@@ -291,26 +385,26 @@
       <div class="trust-block reveal">
         <div>
           <span class="eyebrow">Privacy, plainly</span>
-          <h2 style="margin-top:14px;">We don't have a database, so we can't be the reason your data leaks.</h2>
-          <p class="text-dim" style="margin-top:16px; font-size:14.5px;">Shake Flash was built without a backend on purpose. There's nowhere for your shakes, settings, or habits to be stored except your own phone.</p>
+          <h2 style="margin-top:14px;">Built without a user database or ads.</h2>
+          <p class="text-dim" style="margin-top:16px; font-size:14.5px;">Shake Torch has no login, no backend server for your preferences, and disables Advertising ID collection completely.</p>
           <a href="privacy-policy.html" class="btn btn-ghost btn-sm" style="margin-top:24px;">Read the full privacy policy</a>
         </div>
         <div class="trust-list">
           <div class="trust-item">
             <span class="num">01</span>
-            <div><h4>No account, no login</h4><p>Nothing to sign up for, nothing tied to your identity.</p></div>
+            <div><h4>No account, no login</h4><p>Open the app and use it immediately — nothing tied to your name or email.</p></div>
           </div>
           <div class="trust-item">
             <span class="num">02</span>
-            <div><h4>No database, anywhere</h4><p>Settings live in local DataStore on your device only.</p></div>
+            <div><h4>Settings stay local</h4><p>Sensitivity, cooldown, feedback, and pocket detection are stored locally via Android DataStore.</p></div>
           </div>
           <div class="trust-item">
             <span class="num">03</span>
-            <div><h4>Crashlytics only</h4><p>Firebase Crashlytics collects anonymous crash reports so we can fix bugs — nothing else.</p></div>
+            <div><h4>Minimal Firebase diagnostics</h4><p>Firebase Crashlytics for crash logs and aggregate Firebase Analytics (with Advertising ID disabled).</p></div>
           </div>
           <div class="trust-item">
             <span class="num">04</span>
-            <div><h4>Camera permission, used once</h4><p>Only ever used to toggle the torch. No photos, no video, no recording.</p></div>
+            <div><h4>No camera lens permission</h4><p>Uses Android's Flashlight / Camera2 torch mode API only — never opens the camera preview or captures media.</p></div>
           </div>
         </div>
       </div>
@@ -327,24 +421,24 @@
 
       <div class="faq-list reveal">
         <div class="faq-item open">
-          <div class="faq-q">Why does the app need a permanent notification?<span class="plus">+</span></div>
-          <div class="faq-a">Android requires a foreground service to keep listening for shakes while the screen is off, and a foreground service requires a visible notification. It's tappable and takes you straight back into the app.</div>
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="true">Why does Shake Torch need a persistent notification?<span class="plus" aria-hidden="true">+</span></div>
+          <div class="faq-a">Android requires a foreground service to keep listening for shakes while the screen is off, and every foreground service must show a silent, ongoing notification. Tapping it opens Shake Torch directly.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Why isn't it detecting my shake?<span class="plus">+</span></div>
-          <div class="faq-a">Almost always battery optimization. Some manufacturers (Xiaomi, Vivo, Oppo especially) kill background services aggressively. Follow the in-app OEM guide for your phone to whitelist Shake Flash.</div>
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Why isn't it detecting my shake?<span class="plus" aria-hidden="true">+</span></div>
+          <div class="faq-a">Check two things: first, Shake Torch defaults to Level 1 (Hard shake only) to prevent accidental triggers — raise sensitivity to Level 3–5 if you prefer a lighter shake. Second, aggressive OEM battery managers (Vivo, Xiaomi, Oppo, OnePlus, Realme, Honor) can pause background services unless exempted in device battery settings.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Why can't it always run in the background?<span class="plus">+</span></div>
-          <div class="faq-a">OEM battery restrictions, not us. We give you the exact steps to disable them per manufacturer, right inside onboarding and settings.</div>
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Does Shake Torch turn on when I put my phone down on a table?<span class="plus" aria-hidden="true">+</span></div>
+          <div class="faq-a">No. The detector requires 4 acceleration peaks with at least 2 true 3D direction reversals within 800ms, so putting your phone down flat, tapping it, or bumping a desk won't trigger the torch.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-q">Does this need internet access?<span class="plus">+</span></div>
-          <div class="faq-a">No. Shake detection and the torch toggle work fully offline. The only network calls are anonymous crash reports if the app ever fails.</div>
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Is Shake Torch free and does it show ads?<span class="plus" aria-hidden="true">+</span></div>
+          <div class="faq-a">Yes. Shake Torch is completely free with no ads, no subscriptions, and no in-app purchases. All features are unlocked out of the box.</div>
         </div>
         <div class="faq-item">
-          <div class="faq-q">What if my phone has no flash?<span class="plus">+</span></div>
-          <div class="faq-a">The app checks for a rear flash on launch and lets you know clearly if your device doesn't have one — no silent failures.</div>
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Does Shake Torch work offline?<span class="plus" aria-hidden="true">+</span></div>
+          <div class="faq-a">Yes. Shake detection and flashlight control run 100% locally on your device. Internet access is only used by Firebase Crashlytics and aggregate Firebase Analytics (with Advertising ID disabled) and the in-app About page.</div>
         </div>
       </div>
     </div>
@@ -354,12 +448,12 @@
   <section id="download">
     <div class="wrap">
       <div class="cta-final reveal">
-        <span class="eyebrow">Ready when you shake it</span>
-        <h2 style="margin-top:14px;">Get Shake Flash</h2>
-        <p>Free to install. ₹99 once, if you want the extras. No account required either way.</p>
+        <span class="eyebrow">Currently in Closed Testing on Google Play</span>
+        <h2 style="margin-top:14px;">Get Shake Torch</h2>
+        <p>100% free, no ads, no account required. Requires Android 8.0 or higher with accelerometer and rear flash.</p>
         <div class="hero-cta">
-          <a href="#" class="btn btn-primary">Download for Android</a>
-          <a href="#how" class="btn btn-ghost">See the detection pipeline again</a>
+          <a href="https://play.google.com/store/apps/details?id=com.ramascript.shaketorch" target="_blank" rel="noopener" class="btn btn-primary">Open on Google Play</a>
+          <a href="#how" class="btn btn-ghost">See how detection works</a>
         </div>
       </div>
     </div>
@@ -372,17 +466,17 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#top" class="brand">
-          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
-          Shake Flash
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
+          Shake Torch
         </a>
-        <p>The fastest way to a flashlight on Android. Shake it, it's lit. No database, no accounts, no nonsense.</p>
+        <p>A fast, free, ad-free shake flashlight utility for Android. Built with Kotlin &amp; Jetpack Compose.</p>
       </div>
       <div class="footer-col">
         <h5>Product</h5>
         <ul>
           <li><a href="#how">How it works</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#pricing">Free</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -390,19 +484,19 @@
         <h5>Legal</h5>
         <ul>
           <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms & Conditions</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h5>Support</h5>
         <ul>
-          <li><a href="mailto:support@shakeflash.app">support@shakeflash.app</a></li>
+          <li><a href="mailto:ramascript.main@gmail.com">ramascript.main@gmail.com</a></li>
           <li><a href="#faq">Troubleshooting</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Shake Flash. All rights reserved.</span>
+      <span>© 2026 Shake Torch · RamaScript. All rights reserved.</span>
       <span>Made for Android · Kotlin + Jetpack Compose</span>
     </div>
   </div>

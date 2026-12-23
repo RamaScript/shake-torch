@@ -1,5 +1,5 @@
 /* ============================================
-   SHAKE FLASH — Design tokens
+   SHAKE TORCH — Design tokens
    ============================================ */
 :root{
   --bg:            #0a0a0a;
@@ -588,6 +588,10 @@ section{ position:relative; z-index:1; padding:110px 0; }
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:22px;
+}
+.pricing-grid.pricing-single{
+  grid-template-columns:minmax(0, 560px);
+  justify-content:center;
 }
 .price-card{
   background:var(--card);

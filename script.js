@@ -15,28 +15,38 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => el.classList.add('in'));
   }
 
-  // FAQ accordion
+  // Accessible FAQ accordion
   document.querySelectorAll('.faq-item').forEach(item => {
     const q = item.querySelector('.faq-q');
     if (!q) return;
-    q.addEventListener('click', () => {
+    const toggle = () => {
       const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        const oq = o.querySelector('.faq-q');
+        if (oq) oq.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded', 'true');
+      }
+    };
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 
-  // Kick off hero shake animation (CSS handles the loop; this just marks it active
-  // so reduced-motion users get a static "on" state instead of an infinite loop)
-  const stage = document.querySelector('.stage');
+  // Hero shake animation (respects reduced motion)
   const phone = document.querySelector('.phone');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (phone) {
     if (prefersReducedMotion) {
       phone.style.animation = 'none';
-      phone.classList.add('is-shaking');
-    } else {
-      phone.classList.add('is-shaking');
     }
+    phone.classList.add('is-shaking');
   }
 });
