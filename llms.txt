@@ -1,0 +1,19 @@
+# Shake Torch — Shake Flashlight App for Android
+
+> Shake Torch: Shake Flashlight (package: com.ramascript.shaketorch) is a free, ad-free Android utility built by RamaScript (Ramanand Kumar). It toggles the rear LED flashlight on and off with an intentional wrist shake — even with the screen off or locked — using 3D direction-reversal filtering, 5 sensitivity levels, adjustable cooldown, optional pocket detection, and zero ads or accounts.
+
+## Quick Links
+- Homepage: https://ramascript.com/shake-torch/
+- Google Play Store: https://play.google.com/store/apps/details?id=com.ramascript.shaketorch
+- Guides Hub: https://ramascript.com/shake-torch/guides/
+- Full AI Knowledge Base: https://ramascript.com/shake-torch/llms-full.txt
+- Sitemap: https://ramascript.com/shake-torch/sitemap.xml
+- Privacy Policy: https://ramascript.com/shake-torch/privacy-policy.html
+- Terms & Conditions: https://ramascript.com/shake-torch/terms.html
+- Support Email: ramascript.main@gmail.com
+
+## Guides
+- [How to Shake to Turn On Flashlight on Any Android Phone (2026)](https://ramascript.com/shake-torch/guides/shake-to-turn-on-flashlight-android.html): Step-by-step setup guide for Samsung, Xiaomi, Vivo, Oppo, OnePlus, Realme, and Pixel phones, including choosing sensitivity levels 1–5 and cooldown timing.
+- [Get Motorola's Chop Flashlight Gesture on Any Android Phone](https://ramascript.com/shake-torch/guides/motorola-chop-flashlight-for-any-android.html): Explains how Shake Torch replicates Motorola's double-chop flashlight gesture on non-Motorola Android phones without ads, root, or Accessibility API tricks.
+- [Fix Shake Flashlight Not Working When Screen Is Off](https://ramascript.com/shake-torch/guides/fix-shake-flashlight-not-working-background.html): OEM-specific background battery and autostart instructions for Xiaomi (MIUI/HyperOS), Vivo (FuntouchOS/OriginOS), Oppo/Realme/OnePlus (ColorOS/OxygenOS), and Samsung (One UI).
+- [Stop Your Flashlight Turning On in Your Pocket or on a Table](https://ramascript.com/shake-torch/guides/stop-accidental-flashlight-triggers.html): How Shake Torch's 3D direction reversals, Level 1–5 sensitivity, pocket detection, and cooldown stop accidental flashlight activations.

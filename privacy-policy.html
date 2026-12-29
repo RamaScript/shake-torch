@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Shake Torch</title>
 <meta name="description" content="Privacy Policy for the Shake Torch Android app: no account, no ads, Advertising ID disabled, local settings storage, Firebase Crashlytics crash logs, and aggregate Firebase Analytics.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ramascript.com/shake-torch/privacy-policy.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shake Torch">
 <meta property="og:url" content="https://ramascript.com/shake-torch/privacy-policy.html">
 <meta property="og:title" content="Privacy Policy — Shake Torch">
 <meta property="og:description" content="How Shake Torch handles permissions, local device settings, Firebase Crashlytics, and aggregate Firebase Analytics with Advertising ID disabled.">
-<meta property="og:image" content="https://ramascript.com/shake-torch/og-icon.png">
+<meta property="og:image" content="https://ramascript.com/shake-torch/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramascript.com/shake-torch/og-banner.png">
 <link rel="icon" type="image/png" href="og-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +34,7 @@
     <div class="nav-links">
       <a href="index.html#how">How it works</a>
       <a href="index.html#features">Features</a>
-      <a href="index.html#pricing">Free</a>
+      <a href="guides/">Guides</a>
       <a href="index.html#faq">FAQ</a>
     </div>
     <a href="index.html#download" class="btn btn-primary btn-sm">Get the app</a>
@@ -41,7 +45,7 @@
   <div class="wrap">
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p class="legal-updated">Last updated: 23 December 2026 · Applies to Shake Torch: Shake Flashlight (com.ramascript.shaketorch)</p>
+    <p class="legal-updated">Last updated: 29 December 2026 · Applies to Shake Torch: Shake Flashlight (com.ramascript.shaketorch)</p>
   </div>
 </header>
 
@@ -90,7 +94,7 @@
         <li><strong>Foreground Service &amp; Special Use (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</strong> — runs the user-enabled accelerometer shake listener while the screen is off.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, Android 13+)</strong> — shows the silent ongoing notification required by Android while the foreground shake service is active.</li>
         <li><strong>Vibration (<code>VIBRATE</code>)</strong> — powers the optional haptic feedback toggle when a shake is detected.</li>
-        <li><strong>Wake Lock (<code>WAKE_LOCK</code>)</strong> — used only briefly (short pulse up to 1.5s) while executing a confirmed shake toggle.</li>
+        <li><strong>Wake Lock (<code>WAKE_LOCK</code>)</strong> — used for a brief pulse (up to 1.5s) during a shake toggle or wake-up check, and optionally while the screen is off and out of pocket when "Detect on lock screen" is enabled on devices that lack a hardware wake-up accelerometer.</li>
         <li><strong>Receive Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>)</strong> — restarts shake detection after a phone reboot only if you left the service enabled.</li>
         <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>)</strong> — used by Firebase Crashlytics / Analytics and to load the in-app About page (<code>ramascript.com/shake-torch/</code>). Core shake detection and torch control work offline.</li>
       </ul>
@@ -100,7 +104,7 @@
       <p>Shake Torch uses <strong>Firebase Crashlytics</strong> and <strong>Firebase Analytics</strong>, provided by Google. We explicitly strip the Google Advertising ID (<code>AD_ID</code>) and AdServices attribution permissions from the app and disable ad-ID collection and ad personalization in Firebase Analytics. Google's handling of data is governed by the <a class="inline-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
       <h2 id="storage">Where settings live</h2>
-      <p>Your sensitivity level (1–5), cooldown delay, sound effect toggle, vibration toggle, pocket detection toggle, service state, and onboarding flag are stored locally on your device using Android DataStore Preferences and SharedPreferences. Android Auto Backup may include these local preference files in your personal Google account backup if you have device backups enabled. Uninstalling the app removes local app data from your device.</p>
+      <p>Your sensitivity level (1–5), cooldown delay, sound effect toggle, vibration toggle, pocket detection toggle, lock-screen detection toggle, service state, and onboarding flag are stored locally on your device using Android DataStore Preferences and SharedPreferences. Android Auto Backup may include these local preference files in your personal Google account backup if you have device backups enabled. Uninstalling the app removes local app data from your device.</p>
 
       <h2 id="third-parties">Third parties</h2>
       <p>Outside of Google Firebase (Crashlytics and Analytics as described above), Shake Torch does not integrate ad networks, payment processors, or data brokers, and does not sell or share personal information with third parties.</p>

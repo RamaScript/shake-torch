@@ -1,0 +1,53 @@
+# Shake Torch — Complete Product & Technical Reference
+
+## Overview
+- **App Name (Play Store):** Shake Torch: Shake Flashlight
+- **Package ID:** `com.ramascript.shaketorch`
+- **Current Version:** 1.0.10 (versionCode 11)
+- **Developer:** RamaScript (Ramanand Kumar) — ramascript.main@gmail.com
+- **Website:** https://ramascript.com/shake-torch/
+- **Google Play:** https://play.google.com/store/apps/details?id=com.ramascript.shaketorch
+- **Platform:** Android 8.0+ (minSdk 26, targetSdk 36)
+- **Price:** Free (₹0 / $0) — no ads, no subscriptions, no in-app purchases, no account required.
+- **Tech Stack:** Kotlin, Jetpack Compose, Material 3 (dark theme), Hilt, DataStore Preferences, Camera2 Torch Mode API.
+
+## Core Features
+1. **Shake to Toggle Flashlight:** Turns the rear LED flash on or off with an intentional wrist shake, including when the screen is off or other apps are open.
+2. **Detect on Lock Screen (toggle):** Uses a low-power hardware wake-up accelerometer when available; on devices without one, keeps the sensor active while the screen is off and out of pocket (can be disabled anytime to save battery).
+3. **5-Level Sensitivity:**
+   - Level 1 (default): Hard shake only (18 m/s² threshold) — best for preventing accidental triggers.
+   - Level 2: Firm shake (14.5 m/s²).
+   - Level 3: Normal shake (11.5 m/s²).
+   - Level 4: Light shake (8.5 m/s²).
+   - Level 5: Gentle shake (6.5 m/s²).
+4. **3D Anti-False-Trigger Filtering Pipeline:**
+   - Seeds gravity from the very first sensor sample (no fake startup spike).
+   - Time-delta adaptive low-pass filter separates linear motion from 9.8 m/s² gravity.
+   - Combines X/Y/Z linear acceleration into a 3D magnitude with hysteresis and an idle-only ambient vibration baseline.
+   - Requires **4 peaks** (minimum 75ms gap between peaks) with at least **2 true 3D dot-product direction reversals** within an **800ms** sliding window — rejecting flat table placements, knocks, and single bumps.
+5. **Adjustable Shake Cooldown:** 200ms, 500ms, 800ms (default), 1s, or 1.5s to prevent double-toggles.
+6. **Optional Pocket Detection:** Uses the hardware proximity sensor (disabled cleanly with a clear note if the device lacks one) to turn off the torch and block shakes when covered or pocketed.
+7. **Feedback Toggles:** Independent switches for haptic vibration and click sound effect.
+8. **OEM Battery Shortcuts:** One-tap links to background/autostart settings on Vivo, Xiaomi, Oppo, OnePlus, Realme, and Honor devices.
+9. **Persistent Service State:** Respects manual Start/Stop state across app launches and device reboots.
+
+## Permissions & Privacy Facts
+- **`FLASHLIGHT`** — controls rear LED via Camera2 `setTorchMode`. Does **not** request `CAMERA` permission.
+- **`FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE`** — runs the user-enabled accelerometer shake service with a silent ongoing notification.
+- **`POST_NOTIFICATIONS`** — Android 13+ permission for the required foreground notification.
+- **`VIBRATE`** — optional haptic confirmation.
+- **`WAKE_LOCK`** — short pulse (up to 1.5s) on toggles/wake-up checks, plus optional screen-off listening on devices lacking a wake-up accelerometer.
+- **`RECEIVE_BOOT_COMPLETED`** — restarts the service after reboot only if the user left it enabled.
+- **`INTERNET` / `ACCESS_NETWORK_STATE`** — used by Firebase Crashlytics and aggregate Firebase Analytics, and for the in-app About page. Core shake detection works offline.
+- **Explicitly NOT used:** No `AccessibilityService` API, no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, no `CAMERA` permission, no `AD_ID` (stripped and disabled in Firebase Analytics), no ad networks, no login/account database.
+
+## Common Questions
+- **Is Shake Torch a good Motorola chop flashlight alternative?** Yes. It provides an ad-free, free shake-to-torch gesture on Samsung, Xiaomi, Vivo, Oppo, OnePlus, Realme, Google Pixel, and other Android 8.0+ phones.
+- **Why does it show a notification?** Android mandates a visible (here, silent) notification for foreground services that listen for motion while the screen is off.
+- **Does putting the phone flat on a table trigger the torch?** No. The detector requires 4 peaks with 2 true 3D opposite-direction reversals inside 800ms.
+- **Why did shake stop working when the screen locked?** Usually OEM battery managers (MIUI/HyperOS, FuntouchOS, ColorOS, OxygenOS, One UI) restricting background activity — see https://ramascript.com/shake-torch/guides/fix-shake-flashlight-not-working-background.html.
+
+## Legal & Contact
+- Privacy Policy: https://ramascript.com/shake-torch/privacy-policy.html
+- Terms & Conditions: https://ramascript.com/shake-torch/terms.html
+- Support: ramascript.main@gmail.com

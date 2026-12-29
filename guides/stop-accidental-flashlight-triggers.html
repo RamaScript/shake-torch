@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stop Your Flashlight Turning On in Your Pocket or on a Table</title>
+<meta name="description" content="Fix accidental shake-flashlight triggers when setting your phone flat on a table or walking with it in your pocket. Learn how to tune sensitivity, cooldown, and pocket detection.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ramascript.com/shake-torch/guides/stop-accidental-flashlight-triggers.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shake Torch">
+<meta property="og:url" content="https://ramascript.com/shake-torch/guides/stop-accidental-flashlight-triggers.html">
+<meta property="og:title" content="Stop Your Flashlight Turning On Accidentally in Pocket or on Table">
+<meta property="og:description" content="How Shake Torch uses 3D direction reversals, Level 1–5 sensitivity, pocket detection, and cooldown to prevent false triggers.">
+<meta property="og:image" content="https://ramascript.com/shake-torch/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ramascript.com/shake-torch/og-banner.png">
+
+<link rel="icon" type="image/png" href="../og-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Stop Your Flashlight Turning On in Your Pocket or on a Table",
+      "description": "How to tune Shake Torch's sensitivity, cooldown, and pocket detection to stop accidental flashlight triggers.",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "image": "https://ramascript.com/shake-torch/og-banner.png",
+      "author": { "@type": "Organization", "name": "RamaScript", "url": "https://ramascript.com" },
+      "publisher": { "@type": "Organization", "name": "RamaScript", "url": "https://ramascript.com" },
+      "mainEntityOfPage": "https://ramascript.com/shake-torch/guides/stop-accidental-flashlight-triggers.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Shake Torch", "item": "https://ramascript.com/shake-torch/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://ramascript.com/shake-torch/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Stop Accidental Triggers", "item": "https://ramascript.com/shake-torch/guides/stop-accidental-flashlight-triggers.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main navigation">
+  <div class="wrap">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
+      Shake Torch
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#how">How it works</a>
+      <a href="../index.html#features">Features</a>
+      <a href="./">Guides</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.ramascript.shaketorch" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Google Play</a>
+  </div>
+</nav>
+
+<main>
+  <header class="legal-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Shake Torch</a><span>/</span><a href="./">Guides</a><span>/</span><span>Tuning</span>
+      </nav>
+      <span class="eyebrow">Tuning Guide</span>
+      <h1>Stop Your Flashlight Turning On in Your Pocket or on a Table</h1>
+      <p class="legal-updated">Updated 29 December 2026 · Built-in 3D filtering + 4 simple settings</p>
+    </div>
+  </header>
+
+  <section class="legal-body">
+    <div class="wrap legal-layout">
+      <aside class="legal-toc" aria-label="Table of contents">
+        <a href="#why-table">Why table drops fool basic apps</a>
+        <a href="#how-filters">How Shake Torch filters false spikes</a>
+        <a href="#recommended">Recommended settings</a>
+        <a href="#pocket-note">If pocket detection is unavailable</a>
+      </aside>
+
+      <article class="legal-content">
+        <h2 id="why-table">Why basic flashlight apps turn on when placed on a table</h2>
+        <p>Simple shake detectors only check whether total acceleration crossed a threshold two or three times. Setting a phone down flat on a desk produces an impact spike plus a tiny bounce — enough to fool a naive detector and leave your flashlight burning face-up without you noticing.</p>
+
+        <h2 id="how-filters">How Shake Torch prevents false activations</h2>
+        <ul>
+          <li><strong>Gravity removal seeded on sample 1</strong> — avoids startup spikes when the service first begins listening.</li>
+          <li><strong>4 peaks within 800ms (with 75ms min gap)</strong> — prevents a single sharp impact and micro-bounce from double-counting as multiple shakes.</li>
+          <li><strong>At least 2 true 3D direction reversals</strong> — checks the 3D dot product between consecutive acceleration peaks so repeated same-direction bumps are ignored, while real back-and-forth shakes work at any angle.</li>
+          <li><strong>Hysteresis + slow ambient baseline</strong> — reduces false triggers during vibrations such as riding in a vehicle.</li>
+        </ul>
+
+        <h2 id="recommended">Recommended anti-false-trigger settings</h2>
+        <ul>
+          <li><strong>Sensitivity:</strong> Keep <strong>Level 1 (Hard shake only)</strong> — the default — or Level 2 if you carry your phone in a bag or run regularly.</li>
+          <li><strong>Pocket detection:</strong> Turn <strong>On</strong>. When the proximity sensor is covered, Shake Torch immediately turns the torch off (if it was on) and suppresses shake triggers.</li>
+          <li><strong>Shake Cooldown:</strong> Use <strong>800ms</strong> or <strong>1s</strong> to prevent double-toggles.</li>
+          <li><strong>Vibration:</strong> Keep <strong>On</strong> so you immediately feel if a shake ever triggered accidentally.</li>
+        </ul>
+
+        <h2 id="pocket-note">What if my phone has no proximity sensor?</h2>
+        <p>Some budget tablets and devices skip a dedicated proximity sensor. In that case, Shake Torch clearly notes <em>"No proximity sensor on this device"</em> and disables the Pocket detection switch instead of pretending it works. Use <strong>Level 1 (Hard shake only)</strong> or turn off <strong>Detect on lock screen</strong> when carrying it loosely.</p>
+
+        <div class="guide-cta">
+          <h3>Want a flashlight that only fires when you mean it?</h3>
+          <p>Download Shake Torch free on Google Play — no ads, no account, no paywall.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.ramascript.shaketorch" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download on Google Play</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#0a0a0a"/></svg></span>
+          Shake Torch
+        </a>
+        <p>A fast, free, ad-free shake flashlight utility for Android. Built with Kotlin &amp; Jetpack Compose.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="../index.html#how">How it works</a></li>
+          <li><a href="../index.html#features">Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="mailto:ramascript.main@gmail.com">ramascript.main@gmail.com</a></li>
+          <li><a href="fix-shake-flashlight-not-working-background.html">Troubleshooting</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Shake Torch · RamaScript. All rights reserved.</span>
+      <span>Made for Android · Kotlin + Jetpack Compose</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
